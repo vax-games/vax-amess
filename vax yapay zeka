@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vax Yapay Zeka</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #0f172a;
+            color: #f8fafc;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            justify-content: space-between;
+        }
+        header {
+            background-color: #1e293b;
+            padding: 15px 20px;
+            text-align: center;
+            border-bottom: 1px solid #334155;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .header-title h1 {
+            margin: 0;
+            color: #38bdf8;
+            font-size: 20px;
+        }
+        .header-title p {
+            margin: 2px 0 0 0;
+            color: #94a3b8;
+            font-size: 12px;
+        }
+        .download-btn {
+            background-color: #22c55e;
+            color: white;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .download-btn:hover {
+            background-color: #16a34a;
+        }
+        .chat-container {
+            flex: 1;
+            max-width: 800px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            box-sizing: border-box;
+        }
+        .message {
+            padding: 12px 18px;
+            border-radius: 12px;
+            max-width: 75%;
+            line-height: 1.5;
+            word-wrap: break-word;
+        }
+        .user-message {
+            background-color: #0284c7;
+            color: white;
+            align-self: flex-end;
+            border-bottom-right-radius: 2px;
+        }
+        .ai-message {
+            background-color: #1e293b;
+            color: #f1f5f9;
+            align-self: flex-start;
+            border-bottom-left-radius: 2px;
+            border: 1px solid #334155;
+        }
+        .input-container {
+            background-color: #1e293b;
+            padding: 15px 20px;
+            display: flex;
+            gap: 10px;
+            max-width: 800px;
+            width: 100%;
+            margin: 0 auto;
+            box-sizing: border-box;
+            border-top: 1px solid #334155;
+        }
+        input {
+            flex: 1;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #475569;
+            background-color: #0f172a;
+            color: white;
+            font-size: 16px;
+            outline: none;
+        }
+        input:focus {
+            border-color: #38bdf8;
+        }
+        .send-btn {
+            background-color: #38bdf8;
+            color: #0f172a;
+            border: none;
+            padding: 0 20px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .send-btn:hover {
+            background-color: #0ea5e9;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-title">
+            <h1>Vax Yapay Zeka</h1>
+            <p>Akıllı Asistan Uygulaması</p>
+        </div>
+        <button class="download-btn" onclick="indirUygulama()">📱 Uygulamayı İndir</button>
+    </header>
+
+    <div class="chat-container" id="chatContainer">
+        <div class="message ai-message">Selam! Ben <strong>Vax Yapay Zeka</strong>. Beni uygulama olarak telefonuna veya bilgisayarına indirebilir, dilediğin an internetli/internetsiz kullanabilirsin. Sana nasıl yardım edeyim?</div>
+    </div>
+
+    <div class="input-container">
+        <input type="text" id="userInput" placeholder="Vax Yapay Zeka'ya bir şeyler yaz..." onkeypress="handleKeyPress(event)">
+        <button class="send-btn" onclick="sendMessage()">Gönder</button>
+    </div>
+
+    <script>
+        function handleKeyPress(event) {
+            if (event.key === 'Enter') {
+                sendMessage();
+            }
+        }
+
+        function sendMessage() {
+            const inputField = document.getElementById('userInput');
+            const chatContainer = document.getElementById('chatContainer');
+            const userText = inputField.value.trim();
+
+            if (userText === '') return;
+
+            const userMsgDiv = document.createElement('div');
+            userMsgDiv.className = 'message user-message';
+            userMsgDiv.textContent = userText;
+            chatContainer.appendChild(userMsgDiv);
+
+            inputField.value = '';
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+
+            setTimeout(() => {
+                const aiMsgDiv = document.createElement('div');
+                aiMsgDiv.className = 'message ai-message';
+                aiMsgDiv.innerHTML = getVaxResponse(userText);
+                chatContainer.appendChild(aiMsgDiv);
+                chatContainer.scrollTop = chatContainer.scrollHeight;
+            }, 600);
+        }
+
+        function getVaxResponse(input) {
+            input = input.toLowerCase();
+
+            if (input.includes('merhaba') || input.includes('selam')) {
+                return "Selam dostum! Vax Yapay Zeka uygulamasına hoş geldin.";
+            } else if (input.includes('sen kimsin') || input.includes('adın ne')) {
+                return "Ben <strong>Vax Yapay Zeka</strong>'yım! Senin kurduğun bu platformda çalışan akıllı asistanım.";
+            } else if (input.includes('nasıl indirilir') || input.includes('telefon') || input.includes('bilgisayar')) {
+                return "Sağ üstteki **'Uygulamayı İndir'** butonuna basarak veya tarayıcının menüsünden 'Ana Ekrana Ekle / Uygulamayı Yükle' seçeneğini kullanarak beni cihazına kurabilirsin!";
+            } else {
+                return "Bunu Vax Yapay Zeka motoruyla işledim. Harika bir uygulama oluyor, başka ne ekleyelim?";
+            }
+        }
+
+        function indirUygulama() {
+            alert("Uygulamayı Cihazınıza Kurmak İçin:\n\n• Bilgisayar (Chrome/Edge): Sağ üstteki adres çubuğundaki yükleme simgesine (monitör + ok) veya üç noktaya basıp 'Vax Yapay Zeka uygulamasını yükle' deyin.\n• Telefon (Android/iPhone): Tarayıcı menüsünden (üç nokta) 'Ana Ekrana Ekle' veya 'Uygulamayı Yükle' seçeneğini seçin!");
+        }
+    </script>
+
+</body>
+</html>
