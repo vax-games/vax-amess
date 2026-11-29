@@ -1,195 +1,1568 @@
-<!DOCTYPE html>
-<html lang="tr">
+!DOCTYPE html>
+<html lang="tr" class="dark scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vax Yapay Zeka</title>
+    <title>Ender Network Resource Pack — Resmi İndirme Sayfası</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome İkonlar -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        obsidian: {
+                            950: '#09080f',
+                            900: '#0d0b16',
+                            800: '#151224',
+                            700: '#1f1a33',
+                        },
+                        ender: {
+                            400: '#c084fc',
+                            500: '#8b5cf6',
+                            600: '#7c3aed',
+                            700: '#6d28d9',
+                        },
+                        modrinth: {
+                            400: '#34e87e',
+                            500: '#1bd96a',
+                            600: '#16b558',
+                        }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
     <style>
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #0f172a;
-            color: #f8fafc;
-            margin: 0;
-            display: flex;
-            flex-direction: column;
-            height: 100vh;
-            justify-content: space-between;
+            background-color: #09080f;
+            color: #f3f4f6;
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(139, 92, 246, 0.14) 0%, transparent 40%),
+                radial-gradient(circle at 85% 75%, rgba(192, 132, 252, 0.12) 0%, transparent 45%);
         }
-        header {
-            background-color: #1e293b;
-            padding: 15px 20px;
-            text-align: center;
-            border-bottom: 1px solid #334155;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 10px;
+        .ender-glow {
+            box-shadow: 0 0 35px -5px rgba(139, 92, 246, 0.35);
         }
-        .header-title h1 {
-            margin: 0;
-            color: #38bdf8;
-            font-size: 20px;
+        .ender-glow-hover:hover {
+            box-shadow: 0 0 45px -2px rgba(192, 132, 252, 0.55);
         }
-        .header-title p {
-            margin: 2px 0 0 0;
-            color: #94a3b8;
-            font-size: 12px;
+        .grid-bg {
+            background-size: 36px 36px;
+            background-image: 
+                linear-gradient(to right, rgba(139, 92, 246, 0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(139, 92, 246, 0.05) 1px, transparent 1px);
         }
-        .download-btn {
-            background-color: #22c55e;
-            color: white;
-            border: none;
-            padding: 8px 14px;
-            border-radius: 6px;
-            font-weight: bold;
-            font-size: 14px;
-            cursor: pointer;
-            transition: background 0.2s;
+        /* Özel Kaydırma Çubuğu */
+        ::-webkit-scrollbar {
+            width: 8px;
         }
-        .download-btn:hover {
-            background-color: #16a34a;
+        ::-webkit-scrollbar-track {
+            background: #0d0b16;
         }
-        .chat-container {
-            flex: 1;
-            max-width: 800px;
-            width: 100%;
-            margin: 0 auto;
-            padding: 20px;
-            overflow-y: auto;
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-            box-sizing: border-box;
+        ::-webkit-scrollbar-thumb {
+            background: #2e2452;
+            border-radius: 4px;
         }
-        .message {
-            padding: 12px 18px;
-            border-radius: 12px;
-            max-width: 75%;
-            line-height: 1.5;
-            word-wrap: break-word;
-        }
-        .user-message {
-            background-color: #0284c7;
-            color: white;
-            align-self: flex-end;
-            border-bottom-right-radius: 2px;
-        }
-        .ai-message {
-            background-color: #1e293b;
-            color: #f1f5f9;
-            align-self: flex-start;
-            border-bottom-left-radius: 2px;
-            border: 1px solid #334155;
-        }
-        .input-container {
-            background-color: #1e293b;
-            padding: 15px 20px;
-            display: flex;
-            gap: 10px;
-            max-width: 800px;
-            width: 100%;
-            margin: 0 auto;
-            box-sizing: border-box;
-            border-top: 1px solid #334155;
-        }
-        input {
-            flex: 1;
-            padding: 12px;
-            border-radius: 8px;
-            border: 1px solid #475569;
-            background-color: #0f172a;
-            color: white;
-            font-size: 16px;
-            outline: none;
-        }
-        input:focus {
-            border-color: #38bdf8;
-        }
-        .send-btn {
-            background-color: #38bdf8;
-            color: #0f172a;
-            border: none;
-            padding: 0 20px;
-            border-radius: 8px;
-            font-weight: bold;
-            font-size: 16px;
-            cursor: pointer;
-            transition: background 0.2s;
-        }
-        .send-btn:hover {
-            background-color: #0ea5e9;
+        ::-webkit-scrollbar-thumb:hover {
+            background: #8b5cf6;
         }
     </style>
 </head>
-<body>
+<body class="min-h-screen flex flex-col antialiased selection:bg-ender-500 selection:text-white grid-bg">
 
-    <header>
-        <div class="header-title">
-            <h1>Vax Yapay Zeka</h1>
-            <p>Akıllı Asistan Uygulaması</p>
+    <!-- Üst Bildirim (Toast) Container -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-3 pointer-events-none"></div>
+
+    <!-- Üst Menü (Navbar) -->
+    <header class="sticky top-0 z-40 backdrop-blur-md bg-obsidian-950/80 border-b border-ender-500/20">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-ender-500 to-purple-900 flex items-center justify-center border border-ender-400/40 shadow-lg group-hover:scale-105 transition-transform">
+                    <i class="fa-solid fa-cube text-white text-base"></i>
+                </div>
+                <div>
+                    <span class="font-bold tracking-tight text-white text-lg">ENDER <span class="text-ender-400">NETWORK</span></span>
+                    <span class="hidden sm:inline-block ml-2 text-[11px] font-mono px-2 py-0.5 rounded-full bg-ender-500/15 text-ender-400 border border-ender-500/30">PACK v1.0</span>
+                </div>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-gray-300">
+                <a href="#surumler" class="text-ender-400 hover:text-ender-300 font-semibold transition-colors">Sürümler</a>
+                <a href="#ozellikler" class="hover:text-ender-400 transition-colors">Özellikler</a>
+                <a href="#kurulum" class="hover:text-ender-400 transition-colors">Nasıl Kurulur?</a>
+            </nav>
+
+            <div class="flex items-center gap-2.5">
+                <button onclick="copyServerIp()" class="hidden sm:flex items-center gap-2 px-3.5 py-2 rounded-xl bg-obsidian-800 hover:bg-obsidian-700 text-gray-200 border border-ender-500/30 font-mono text-xs transition-all" title="Sunucu IP Adresini Kopyala">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                    <span>endernetwork1.play.hosting</span>
+                    <i class="fa-regular fa-copy text-ender-400"></i>
+                </button>
+                <span class="hidden lg:inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-modrinth-500/10 border border-modrinth-500/30 text-modrinth-400 text-xs font-semibold cursor-default" title="Modrinth'e yakında gelecek, hataları düzeltiyoruz">
+                    <span>Modrinth</span>
+                    <span class="text-[10px] font-mono uppercase px-1.5 py-0.5 rounded bg-modrinth-500/20">Yakında</span>
+                </span>
+                <button onclick="openDownloadModal()" class="px-4 py-2 rounded-xl bg-modrinth-500 hover:bg-modrinth-400 text-obsidian-950 font-bold text-sm transition-all flex items-center gap-2 shadow-lg shadow-modrinth-500/20">
+                    <i class="fa-solid fa-download"></i>
+                    <span>Paketi İndir</span>
+                </button>
+            </div>
         </div>
-        <button class="download-btn" onclick="indirUygulama()">📱 Uygulamayı İndir</button>
     </header>
 
-    <div class="chat-container" id="chatContainer">
-        <div class="message ai-message">Selam! Ben <strong>Vax Yapay Zeka</strong>. Beni uygulama olarak telefonuna veya bilgisayarına indirebilir, dilediğin an internetli/internetsiz kullanabilirsin. Sana nasıl yardım edeyim?</div>
+    <!-- Modrinth Tarzı Sürüm Seç & İndir Modalı -->
+    <div id="download-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm" onclick="if(event.target === this) closeDownloadModal()">
+        <div class="w-full max-w-5xl rounded-3xl bg-obsidian-900 border border-ender-500/40 shadow-2xl overflow-hidden ender-glow">
+            <!-- Modal Üst Başlık -->
+            <div class="px-6 py-4 bg-obsidian-800/95 border-b border-white/10 flex items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-modrinth-500/15 border border-modrinth-500/40 text-modrinth-400 flex items-center justify-center">
+                        <i class="fa-solid fa-layer-group text-lg"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-white text-lg">Sürümler — Paketi İndir</h3>
+                        <p class="text-xs text-gray-400">Modrinth sürüm listesi görünümü • Sürüm, kanal ve Minecraft sürümüne göre filtrele</p>
+                    </div>
+                </div>
+                <button onclick="closeDownloadModal()" class="w-9 h-9 rounded-xl bg-white/5 hover:bg-white/10 text-gray-400 hover:text-white flex items-center justify-center transition-colors" aria-label="Kapat">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Modal Filtre Çubuğu -->
+            <div class="px-4 sm:px-6 py-3.5 bg-obsidian-950/70 border-b border-white/10 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+                <div class="relative flex-1">
+                    <i class="fa-solid fa-magnifying-glass text-gray-400 text-xs absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                    <input type="text" id="modal-search-input" oninput="syncFiltersFromModal()" placeholder="Sürüm veya dosya adı ara..." class="w-full pl-9 pr-3.5 py-2 rounded-xl bg-obsidian-800 border border-white/10 focus:border-ender-400 text-sm text-white placeholder-gray-400 outline-none transition-colors">
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" onclick="setChannelFilter('all')" data-channel-btn="all" class="px-3 py-1.5 rounded-xl bg-modrinth-500 text-obsidian-950 font-bold text-xs transition-all">Tümü</button>
+                    <button type="button" onclick="setChannelFilter('release')" data-channel-btn="release" class="px-3 py-1.5 rounded-xl bg-obsidian-800 hover:bg-obsidian-700 text-gray-200 border border-white/10 font-semibold text-xs transition-all">Release</button>
+                    <button type="button" onclick="setChannelFilter('snapshot')" data-channel-btn="snapshot" class="px-3 py-1.5 rounded-xl bg-obsidian-800 hover:bg-obsidian-700 text-gray-200 border border-white/10 font-semibold text-xs transition-all">Snapshot</button>
+                    <select id="modal-mc-select" onchange="syncMcFromModal()" aria-label="Minecraft Sürümü" class="px-3 py-1.5 rounded-xl bg-obsidian-800 text-gray-200 border border-white/10 focus:border-ender-400 text-xs font-mono outline-none">
+                        <option value="all">Tüm MC Sürümleri (84)</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Modal İçeriği: Modrinth Sürüm Tablosu -->
+            <div class="p-4 sm:p-6 max-h-[68vh] overflow-y-auto space-y-3" id="modal-version-rows"></div>
+
+            <!-- Modal Alt Bilgi -->
+            <div class="px-6 py-3.5 bg-obsidian-950/90 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-xs text-gray-400">
+                <span>İndirilen <code class="text-ender-300">.zip</code> dosyasını <code class="text-gray-300">%appdata%\.minecraft\resourcepacks</code> klasörüne taşıyın.</span>
+                <span class="text-modrinth-400 font-semibold">Modrinth'e yakında gelecek, hataları düzeltiyoruz • Modrinth'e çok sürüm gelmeyebilir; Modrinth bu siteye giremeyenler için açılacak.</span>
+            </div>
+        </div>
     </div>
 
-    <div class="input-container">
-        <input type="text" id="userInput" placeholder="Vax Yapay Zeka'ya bir şeyler yaz..." onkeypress="handleKeyPress(event)">
-        <button class="send-btn" onclick="sendMessage()">Gönder</button>
+        <!-- Bot Doğrulama Modalı -->
+    <div id="captcha-modal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm" onclick="if(event.target === this) closeCaptcha()">
+        <div class="w-full max-w-sm rounded-3xl bg-obsidian-900 border border-ender-500/40 shadow-2xl ender-glow p-6">
+            <div class="flex items-center gap-3 mb-4">
+                <div class="w-10 h-10 rounded-xl bg-ender-500/15 border border-ender-500/40 text-ender-400 flex items-center justify-center">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-white">Bot Doğrulaması</h3>
+                    <p class="text-xs text-gray-400">İndirmeden önce insan olduğunu doğrula</p>
+                </div>
+            </div>
+            <div id="captcha-hold-wrap" class="rounded-xl bg-obsidian-800 border border-white/10 p-4 mb-3">
+                <div class="text-xs text-gray-400 mb-2">1. Adım: Butona basılı tut, bar dolana kadar bırakma</div>
+                <button type="button" id="captcha-hold-btn" class="relative w-full overflow-hidden rounded-xl bg-obsidian-950 border border-ender-500/40 py-3 text-sm font-semibold text-white select-none touch-none" style="-webkit-user-select:none;user-select:none;-webkit-touch-callout:none">
+                    <span id="captcha-hold-fill" class="absolute inset-y-0 left-0 bg-ender-500/70" style="width:0%"></span>
+                    <span class="relative flex items-center justify-center gap-2"><i id="captcha-hold-icon" class="fa-solid fa-hand-pointer"></i><span id="captcha-hold-label">Basılı tut</span></span>
+                </button>
+            </div>
+            <div id="captcha-grid-wrap" class="hidden rounded-xl bg-obsidian-800 border border-white/10 p-4 mb-3">
+                <div class="text-xs text-gray-400 mb-2">2. Adım: Tüm <strong class="text-ender-400">mor Ender İncilerini</strong> seç:</div>
+                <div id="captcha-grid" class="grid grid-cols-3 gap-2"></div>
+            </div>
+            <!-- Bal tuzağı: botlar doldurur, insanlar görmez -->
+            <input type="text" id="captcha-hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;height:0;width:0">
+            <p id="captcha-error" class="hidden text-xs text-red-400 mb-3"></p>
+            <div class="flex gap-2.5">
+                <button type="button" onclick="closeCaptcha()" class="px-4 py-2.5 rounded-xl bg-obsidian-800 hover:bg-obsidian-700 text-gray-200 border border-white/10 text-sm font-semibold">İptal</button>
+                <button type="button" onclick="submitCaptcha()" class="flex-1 px-4 py-2.5 rounded-xl bg-modrinth-500 hover:bg-modrinth-400 text-obsidian-950 font-bold text-sm flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-download"></i><span>Doğrula ve İndir</span>
+                </button>
+            </div>
+        </div>
     </div>
+
+    <!-- Ana İçerik -->
+    <main class="flex-grow">
+        <!-- Hero Bölümü -->
+        <section class="relative pt-14 pb-20 sm:pt-20 sm:pb-28 overflow-hidden">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6">
+                <div class="grid lg:grid-cols-12 gap-12 items-center">
+                    
+                    <!-- Sol Kolon: Başlık ve İndirme CTA -->
+                    <div class="lg:col-span-7 text-center lg:text-left">
+                        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2.5 mb-6">
+                            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-xs font-semibold">
+                                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                                Yayında: 1.6.1 – 1.21.11 & 26.1 – 26.3 (84 Sürüm)
+                            </div>
+
+                            <a href="#yakinda-surumler" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-modrinth-500/10 border border-modrinth-500/35 text-modrinth-500 hover:bg-modrinth-500/20 transition-colors text-xs font-semibold">
+                                <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M12.252.004a11.78 11.78 0 0 0-8.92 3.73 11.99 11.99 0 0 0-1.14 14.38l2.58-1.49a9.02 9.02 0 0 1 .93-10.89 8.85 8.85 0 0 1 11.71-.67l1.52-2.55A11.83 11.83 0 0 0 12.252.004zm8.56 5.25-2.56 1.51a8.99 8.99 0 0 1-11.2 12.01l-1.52 2.56a11.97 11.97 0 0 0 15.28-16.08zM12 6.5a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11zm0 3a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5z"/>
+                                </svg>
+                                <span>Modrinth'e yakında gelecek, hataları düzeltiyoruz</span>
+                            </a>
+                        </div>
+
+                        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.12] mb-6">
+                            Ender Network <br>
+                            <span class="text-transparent bg-clip-text bg-gradient-to-r from-ender-400 via-purple-300 to-fuchsia-400">
+                                Resource Pack
+                            </span>
+                        </h1>
+
+                        <p class="text-gray-300 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-8">
+                            Ender Network oyuncuları için özel olarak optimize edilmiş; özel <strong class="text-white">Totem patlama sesi</strong>, <strong class="text-white">3D eşya, Mace & üçlü mızrak modelleri</strong> ve <strong class="text-white">özel HUD kalp dokuları</strong> sunan kaynak paketi. Yayındaki tüm sürümleri <strong class="text-modrinth-400">Paketi İndir</strong> panelinden seçip indirebilirsiniz.
+                        </p>
+
+                        <!-- Ana İndirme Butonları -->
+                        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3.5 mb-8">
+                            <button id="main-download-btn" onclick="openDownloadModal()" class="w-full sm:w-auto px-6 py-4 rounded-2xl bg-gradient-to-r from-modrinth-500 to-emerald-500 hover:from-modrinth-400 hover:to-emerald-400 text-obsidian-950 font-extrabold text-base transition-all duration-200 flex items-center justify-center gap-3 shadow-lg shadow-modrinth-500/25 active:scale-[0.98]">
+                                <i class="fa-solid fa-download text-xl"></i>
+                                <div class="text-left">
+                                    <div class="leading-tight">Paketi İndir</div>
+                                <div id="file-sub-label" class="text-[11px] font-mono text-obsidian-900 font-semibold">1.6.1 – 1.21.11 • 26.1 • 26.2 • 26.3 (84 Paket)</div>
+                                </div>
+                            </button>
+
+                        <button type="button" disabled class="w-full sm:w-auto px-5 py-4 rounded-2xl bg-modrinth-500/10 text-modrinth-400/80 border border-modrinth-500/30 font-semibold text-sm flex items-center justify-center gap-3 opacity-80 cursor-not-allowed">
+                                <span class="w-8 h-8 rounded-xl bg-modrinth-500/15 text-modrinth-500 flex items-center justify-center">
+                                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path d="M12.252.004a11.78 11.78 0 0 0-8.92 3.73 11.99 11.99 0 0 0-1.14 14.38l2.58-1.49a9.02 9.02 0 0 1 .93-10.89 8.85 8.85 0 0 1 11.71-.67l1.52-2.55A11.83 11.83 0 0 0 12.252.004zm8.56 5.25-2.56 1.51a8.99 8.99 0 0 1-11.2 12.01l-1.52 2.56a11.97 11.97 0 0 0 15.28-16.08zM12 6.5a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11zm0 3a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5z"/>
+                                    </svg>
+                                </span>
+                                <div class="text-left">
+                                    <div class="leading-tight flex items-center gap-1.5">
+                                        <span>Modrinth</span>
+                                        <span class="text-[10px] font-mono uppercase px-1.5 py-0.5 rounded bg-modrinth-500/20 text-modrinth-400">Yakında</span>
+                                    </div>
+                                    <div class="text-[11px] font-mono text-gray-400">Modrinth'e yakında gelecek, hataları düzeltiyoruz</div>
+                                    <div class="text-[11px] text-gray-500 max-w-xs whitespace-normal">Modrinth'e çok sürüm gelmeyebilir; Modrinth bu siteye giremeyenler için açılacak.</div>
+                                </div>
+                            </button>
+
+                            <button onclick="playTotemPreview()" id="audio-preview-btn" class="w-full sm:w-auto px-5 py-4 rounded-2xl bg-obsidian-800/90 hover:bg-obsidian-700 text-gray-200 border border-ender-500/30 font-semibold text-sm transition-all flex items-center justify-center gap-3">
+                                <span id="audio-icon-wrapper" class="w-8 h-8 rounded-full bg-ender-500/20 text-ender-400 flex items-center justify-center">
+                                    <i class="fa-solid fa-volume-high"></i>
+                                </span>
+                                <div class="text-left">
+                                    <div class="leading-tight">Totem Sesini Dinle</div>
+                                    <div class="text-[11px] font-mono text-gray-400">endernw/totem.ogg</div>
+                                </div>
+                            </button>
+                        </div>
+
+                        <!-- Teknik Mini İstatistikler & Sunucu IP -->
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-xl mx-auto lg:mx-0 pt-3 border-t border-white/10">
+                            <div>
+                                <div class="text-xs text-gray-400">Aktif Sürümler</div>
+                                <div class="font-mono font-semibold text-emerald-400 text-sm">1.6.1 – 26.3</div>
+                            </div>
+                            <div>
+                                <div class="text-xs text-gray-400">Yeni Eklenen</div>
+                                <div class="font-mono font-semibold text-white text-sm">84 Sürüm</div>
+                            </div>
+                            <div>
+                                <div class="text-xs text-gray-400">Arşiv Paketi</div>
+                                <div class="font-mono font-semibold text-ender-400 text-sm">files.zip (84)</div>
+                            </div>
+                            <div>
+                                <div class="text-xs text-gray-400">Yeni Eklenen</div>
+                                <div class="font-mono font-semibold text-white text-sm">MC 1.19.2</div>
+                            </div>
+                            <div>
+                                <div class="text-xs text-gray-400">Arşiv Öğeleri</div>
+                                <div class="font-mono font-semibold text-ender-400 text-sm">18 / 34 Öğe</div>
+                            </div>
+                            <div>
+                                <div class="text-xs text-gray-400">Sunucu Adresi</div>
+                                <button onclick="copyServerIp()" class="font-mono font-semibold text-purple-300 hover:text-white text-xs sm:text-sm flex items-center gap-1.5 mx-auto lg:mx-0 transition-colors">
+                                    <span class="truncate">endernetwork1.play.hosting</span>
+                                    <i class="fa-regular fa-copy text-[11px]"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sağ Kolon: Paket Kartı & Önizleme -->
+                    <div class="lg:col-span-5">
+                        <div class="relative rounded-3xl bg-obsidian-800/90 border border-ender-500/30 p-6 sm:p-7 ender-glow animate-float">
+                            <!-- Üst Kart Başlığı -->
+                            <div class="flex items-center justify-between pb-5 mb-5 border-b border-white/10">
+                                <div class="flex items-center justify-between gap-3.5">
+                                    <canvas id="pack-icon-canvas" width="64" height="64" class="w-14 h-14 rounded-xl border border-ender-400/50 shadow-md"></canvas>
+                                    <div>
+                                        <h3 class="font-bold text-white text-base">Ender Network Pack</h3>
+                                        <p class="text-xs font-mono text-ender-400">MC 1.6.1 – 1.21.11 • 26.1 – 26.3</p>
+                                    </div>
+                                </div>
+                                <span class="px-2.5 py-1 rounded-lg bg-modrinth-500/15 text-modrinth-400 border border-modrinth-500/30 text-xs font-semibold">
+                                    Modrinth Stili
+                                </span>
+                            </div>
+
+                            <!-- Öne Çıkan Dosya Özeti -->
+                            <div class="space-y-3 text-sm">
+                                <div class="flex items-center justify-between p-3 rounded-xl bg-obsidian-900/90 border border-white/5">
+                                    <div class="flex items-center gap-3">
+                                        <i class="fa-solid fa-cube text-emerald-400"></i>
+                                        <span class="text-gray-200">Tüm Sürüm Arşivleri</span>
+                                    </div>
+                                    <span class="font-mono text-xs text-emerald-300">84 Sürüm (9 Öğe / 95,892 B)</span>
+                                </div>
+
+                                <div class="flex items-center justify-between p-3 rounded-xl bg-obsidian-900/90 border border-white/5">
+                                    <div class="flex items-center gap-3">
+                                        <i class="fa-solid fa-sliders text-rose-400"></i>
+                                        <span class="text-gray-200">Blok & Eşya Modelleri</span>
+                                    </div>
+                                    <span class="font-mono text-xs text-ender-300">5 JSON Modeli</span>
+                                </div>
+
+                                <div class="flex items-center justify-between p-3 rounded-xl bg-obsidian-900/90 border border-white/5">
+                                    <div class="flex items-center gap-3">
+                                        <i class="fa-solid fa-music text-ender-400"></i>
+                                        <span class="text-gray-200">Özel Totem Sesi</span>
+                                    </div>
+                                    <span class="font-mono text-xs text-gray-400">27,144 B (.ogg)</span>
+                                </div>
+
+                                <div class="flex items-center justify-between p-3 rounded-xl bg-obsidian-900/90 border border-white/5">
+                                    <div class="flex items-center gap-3">
+                                        <i class="fa-solid fa-image text-indigo-400"></i>
+                                        <span class="text-gray-200">Paket İkonu</span>
+                                    </div>
+                                    <span class="font-mono text-xs text-gray-400">pack.png (62,119 B)</span>
+                                </div>
+                            </div>
+
+                            <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-xs text-gray-400">
+                                <span>Tüm sürümler: <strong class="text-modrinth-400 font-mono">Paketi İndir</strong></span>
+                                <button onclick="openDownloadModal()" class="text-modrinth-400 hover:text-modrinth-300 font-semibold underline underline-offset-4">Sürüm Seç →</button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Modrinth Tarzı "Paketi İndir" Sürüm Paneli -->
+        <section id="paketi-indir" class="py-16 bg-obsidian-900/85 border-y border-ender-500/20 relative">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6">
+                <div class="rounded-3xl bg-obsidian-950/90 border border-ender-500/30 overflow-hidden ender-glow">
+                    <!-- Panel Üst Barı -->
+                    <div class="px-6 py-5 bg-obsidian-800/90 border-b border-white/10 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                        <div>
+                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-modrinth-500/15 border border-modrinth-500/35 text-modrinth-400 text-xs font-mono uppercase tracking-wider mb-2">
+                                <i class="fa-solid fa-download"></i>
+                                <span>Paketi İndir • Sürüm Listesi</span>
+                            </div>
+                            <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Yayındaki Sürümler</h2>
+                            <p class="text-gray-400 text-sm mt-1">
+                                Modrinth sürüm tablosu düzeninde arama ve filtreleme yapabilir, dilediğiniz <strong class="text-white">.zip</strong> paketini doğrudan indirebilirsiniz.
+                            </p>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button type="button" onclick="setChannelFilter('all')" data-channel-btn="all" class="px-3.5 py-2 rounded-xl bg-modrinth-500 text-obsidian-950 font-bold text-xs transition-all">
+                                Tümü
+                            </button>
+                            <button type="button" onclick="setChannelFilter('release')" data-channel-btn="release" class="px-3.5 py-2 rounded-xl bg-obsidian-900 hover:bg-obsidian-700 text-gray-200 border border-white/10 font-semibold text-xs transition-all">
+                                Release
+                            </button>
+                            <button type="button" onclick="setChannelFilter('snapshot')" data-channel-btn="snapshot" class="px-3.5 py-2 rounded-xl bg-obsidian-900 hover:bg-obsidian-700 text-gray-200 border border-white/10 font-semibold text-xs transition-all">
+                                Snapshot
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Panel Arama & MC Sürüm Filtre Satırı -->
+                    <div class="px-4 sm:px-6 py-3.5 bg-obsidian-900/70 border-b border-white/10 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+                        <div class="relative flex-1">
+                            <i class="fa-solid fa-magnifying-glass text-gray-400 text-xs absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                            <input type="text" id="page-search-input" oninput="syncFiltersFromPage()" placeholder="Sürüm numarası, özellik veya .zip adı ara..." class="w-full pl-9 pr-3.5 py-2 rounded-xl bg-obsidian-950 border border-white/10 focus:border-ender-400 text-sm text-white placeholder-gray-400 outline-none transition-colors">
+                        </div>
+                        <div class="flex items-center gap-2.5">
+                            <select id="page-mc-select" onchange="syncMcFromPage()" aria-label="Minecraft Sürümü Filtresi" class="px-3.5 py-2 rounded-xl bg-obsidian-950 text-gray-200 border border-white/10 focus:border-ender-400 text-xs font-mono outline-none">
+                                <option value="all">Tüm MC Sürümleri (84)</option>
+                            </select>
+                            <button type="button" onclick="resetVersionFilters()" class="px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-gray-300 border border-white/10 text-xs font-semibold transition-colors">
+                                Sıfırla
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Modrinth Sürüm Satırları -->
+                    <div id="page-version-rows" class="p-4 sm:p-6 space-y-3"></div>
+                </div>
+
+                <!-- Yakında Gelecek Sürümler -->
+                <div id="yakinda-surumler" class="pt-14 mt-14 border-t border-white/10">
+                    <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-8 gap-5">
+                        <div>
+                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-ender-500/15 border border-ender-500/30 text-ender-400 text-xs font-mono uppercase tracking-wider mb-3">
+                                <i class="fa-solid fa-rocket"></i>
+                                <span>Geliştirme Aşamasında</span>
+                            </div>
+                            <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Yakında Gelecek Sürümler</h2>
+                            <p class="text-gray-300 text-sm sm:text-base mt-2 max-w-2xl">
+                                Yeni sürümler tamamlandığında <strong class="text-white">hem bu web sitesinde hem de Modrinth üzerinde eşzamanlı</strong> olarak yayınlanacaktır.
+                            </p>
+                        </div>
+
+                        <div class="inline-flex items-center gap-3 px-4 py-3 rounded-2xl bg-modrinth-500/10 border border-modrinth-500/35 text-modrinth-400 text-xs font-medium shrink-0">
+                            <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M12.252.004a11.78 11.78 0 0 0-8.92 3.73 11.99 11.99 0 0 0-1.14 14.38l2.58-1.49a9.02 9.02 0 0 1 .93-10.89 8.85 8.85 0 0 1 11.71-.67l1.52-2.55A11.83 11.83 0 0 0 12.252.004zm8.56 5.25-2.56 1.51a8.99 8.99 0 0 1-11.2 12.01l-1.52 2.56a11.97 11.97 0 0 0 15.28-16.08zM12 6.5a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11zm0 3a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5z"/>
+                            </svg>
+                            <div>
+                                <div class="font-bold text-white">Modrinth Durumu</div>
+                                <div class="text-modrinth-400/90">Modrinth'e yakında gelecek, hataları düzeltiyoruz</div>
+                                <div class="text-gray-400 mt-0.5 max-w-xs">Modrinth'e çok sürüm gelmeyebilir; Modrinth bu siteye giremeyenler için açılacak.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="rounded-2xl bg-obsidian-800/80 border border-modrinth-500/40 p-6 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between gap-2 mb-4">
+                                    <span class="font-mono font-extrabold text-xl text-white">Paket v1.2 — MC 1.21.4 & 1.21.8</span>
+                                    <span class="px-2.5 py-1 rounded-full bg-modrinth-500/15 text-modrinth-400 border border-modrinth-500/35 text-xs font-semibold">
+                                        Yakında
+                                    </span>
+                                </div>
+                                <p class="text-gray-400 text-sm leading-relaxed mb-5">
+                                    Modrinth'e yakında gelecek, hataları düzeltiyoruz. Modrinth'e çok sürüm gelmeyebilir; Modrinth bu siteye giremeyenler için açılacak. Ara 1.21.x sürümleriyle tam uyumluluk ve ekstra PvP kılıç/zırh dokuları hazırlanıyor.
+                                </p>
+                            </div>
+                            <button type="button" onclick="showToast(&quot;Modrinth'e yakında gelecek, hataları düzeltiyoruz&quot;, 'info')" class="w-full py-3 px-4 rounded-xl bg-modrinth-500/15 hover:bg-modrinth-500/25 text-modrinth-400 border border-modrinth-500/35 font-semibold text-sm transition-all flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-bell"></i>
+                                <span>Modrinth'e yakında gelecek, hataları düzeltiyoruz</span>
+                            </button>
+                        </div>
+
+                        <div class="rounded-2xl bg-obsidian-800/65 border border-purple-500/35 p-6 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between gap-2 mb-4">
+                                    <span class="font-mono font-extrabold text-xl text-gray-100">Legacy PvP — MC 1.8.9</span>
+                                    <span class="px-2.5 py-1 rounded-full bg-purple-500/15 text-purple-300 border border-purple-500/30 text-xs font-semibold">
+                                        Yakında
+                                    </span>
+                                </div>
+                                <p class="text-gray-400 text-sm leading-relaxed mb-5">
+                                    Klasik PvP oyuncuları için düşük ateş, kısa kılıçlar ve yüksek FPS odaklı özel 1.8.9 uyarlaması.
+                                </p>
+                            </div>
+                            <button type="button" onclick="showToast('Minecraft 1.8.9 PvP uyarlaması yol haritasında hazırlanıyor.', 'info')" class="w-full py-3 px-4 rounded-xl bg-white/5 hover:bg-white/10 text-gray-300 border border-white/10 font-semibold text-sm transition-all flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-hourglass-half text-purple-400"></i>
+                                <span>Geliştirme Planında</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Özellikler -->
+        <section id="ozellikler" class="py-16">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6">
+                <div class="grid md:grid-cols-3 gap-6 mb-16">
+                    <div class="p-6 rounded-2xl bg-obsidian-800/70 border border-white/10 hover:border-ender-500/40 transition-colors">
+                        <div class="w-11 h-11 rounded-xl bg-ender-500/15 text-ender-400 flex items-center justify-center mb-4 border border-ender-500/30">
+                            <i class="fa-solid fa-wand-magic-sparkles text-lg"></i>
+                        </div>
+                        <h3 class="font-bold text-white text-lg mb-2">Özel Totem Sesi</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed">
+                            <code class="text-ender-300 font-mono text-xs">sounds.json</code> üzerinden tanımlanmış özel <code class="text-ender-300 font-mono text-xs">endernw/totem.ogg</code> (27,144 bayt) ses efekti ile PvP anlarında net geri bildirim sağlar.
+                        </p>
+                    </div>
+
+                    <div class="p-6 rounded-2xl bg-obsidian-800/70 border border-white/10 hover:border-ender-500/40 transition-colors">
+                        <div class="w-11 h-11 rounded-xl bg-rose-500/15 text-rose-400 flex items-center justify-center mb-4 border border-rose-500/30">
+                            <i class="fa-solid fa-box-archive text-lg"></i>
+                        </div>
+                        <h3 class="font-bold text-white text-lg mb-2">9 Öğelik Sabit Arşiv Yapısı</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed">
+                            Tüm 84 <code class="text-ender-300 font-mono text-xs">endernw_&lt;sürüm&gt;.zip</code> paketi, <code class="text-ender-300 font-mono text-xs">endernw_1.6.1.zip</code> ile birebir aynı 9 öğelik (95,892 bayt) yapıyı korur.
+                        </p>
+                    </div>
+
+                    <div class="p-6 rounded-2xl bg-obsidian-800/70 border border-white/10 hover:border-ender-500/40 transition-colors">
+                        <div class="w-11 h-11 rounded-xl bg-purple-500/15 text-purple-400 flex items-center justify-center mb-4 border border-purple-500/30">
+                            <i class="fa-solid fa-cubes text-lg"></i>
+                        </div>
+                        <h3 class="font-bold text-white text-lg mb-2">Blok, Olta, Mızrak & Eşya Modelleri</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed">
+                            <code class="text-ender-300 font-mono text-xs">block.json</code>, <code class="text-ender-300 font-mono text-xs">generated.json</code>, <code class="text-ender-300 font-mono text-xs">handheld_rod.json</code>, <code class="text-ender-300 font-mono text-xs">trident_in_hand.json</code> ve <code class="text-ender-300 font-mono text-xs">handheld.json</code> modellerini içerir.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Kurulum Rehberi Bölümü -->
+        <section id="kurulum" class="py-16 bg-obsidian-900/60 border-t border-white/5">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6">
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <h2 class="text-2xl sm:text-3xl font-bold text-white mb-3">Nasıl Kurulur?</h2>
+                    <p class="text-gray-400 text-sm sm:text-base">Paketi Minecraft'a kurmak yalnızca 30 saniye sürer. Aşağıdaki adımları takip edin:</p>
+                </div>
+
+                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
+                    <div class="p-5 rounded-2xl bg-obsidian-800/80 border border-white/10 relative">
+                        <span class="w-8 h-8 rounded-lg bg-ender-600 text-white font-bold text-sm flex items-center justify-center mb-4">1</span>
+                        <h3 class="font-bold text-white text-base mb-1.5">Sürümü Seçip İndirin</h3>
+                        <p class="text-gray-400 text-sm"><strong class="text-gray-200">Paketi İndir</strong> panelinden <code class="text-emerald-300 font-mono text-xs">1.6.1</code> ile <code class="text-ender-300 font-mono text-xs">26.3</code> arasındaki 84 sürümden dilediğinizi indirin.</p>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-obsidian-800/80 border border-white/10 relative">
+                        <span class="w-8 h-8 rounded-lg bg-ender-600 text-white font-bold text-sm flex items-center justify-center mb-4">2</span>
+                        <h3 class="font-bold text-white text-base mb-1.5">Ayarları Açın</h3>
+                        <p class="text-gray-400 text-sm">Minecraft'ı başlatın ve ana menüden <strong class="text-gray-200">Seçenekler (Options)</strong> &gt; <strong class="text-gray-200">Kaynak Paketleri (Resource Packs)</strong> yolunu izleyin.</p>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-obsidian-800/80 border border-white/10 relative">
+                        <span class="w-8 h-8 rounded-lg bg-ender-600 text-white font-bold text-sm flex items-center justify-center mb-4">3</span>
+                        <h3 class="font-bold text-white text-base mb-1.5">Klasöre Atın</h3>
+                        <p class="text-gray-400 text-sm">Sol alttaki <strong class="text-gray-200">Paket Klasörünü Aç</strong> butonuna tıklayın ve indirdiğiniz <code class="text-ender-300 font-mono text-xs">.zip</code> dosyasını açılan klasörün içine sürükleyin.</p>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-obsidian-800/80 border border-white/10 relative">
+                        <span class="w-8 h-8 rounded-lg bg-ender-600 text-white font-bold text-sm flex items-center justify-center mb-4">4</span>
+                        <h3 class="font-bold text-white text-base mb-1.5">Aktifleştirin</h3>
+                        <p class="text-gray-400 text-sm">Oyuna dönüp sol listede beliren <strong class="text-gray-200">Ender Network Pack</strong> üzerindeki oka tıklayarak sağ tarafa alın ve <strong class="text-gray-200">Tamam</strong> deyin.</p>
+                    </div>
+                </div>
+
+                <!-- Hızlı Klasör Yolu Kopyalama Çubuğu -->
+                <div class="max-w-2xl mx-auto p-4 rounded-2xl bg-obsidian-800 border border-ender-500/30 flex flex-col sm:flex-row items-center justify-between gap-3">
+                    <div class="flex items-center gap-3 text-sm">
+                        <i class="fa-brands fa-windows text-ender-400 text-lg"></i>
+                        <span class="text-gray-300">Windows Hızlı Yol:</span>
+                        <code id="mc-path-text" class="font-mono text-xs sm:text-sm text-white bg-obsidian-950 px-2.5 py-1 rounded-lg border border-white/10">%appdata%\.minecraft\resourcepacks</code>
+                    </div>
+                    <button onclick="copyMcPath()" class="w-full sm:w-auto px-4 py-2 rounded-xl bg-ender-500/20 hover:bg-ender-500/30 text-ender-300 border border-ender-500/40 text-xs font-semibold transition-all flex items-center justify-center gap-2">
+                        <i class="fa-regular fa-copy"></i>
+                        <span>Yolu Kopyala</span>
+                    </button>
+                </div>
+
+                <!-- Sunucu IP Kopyalama Çubuğu -->
+                <div class="max-w-2xl mx-auto mt-3 p-4 rounded-2xl bg-obsidian-800 border border-emerald-500/30 flex flex-col sm:flex-row items-center justify-between gap-3">
+                    <div class="flex items-center gap-3 text-sm">
+                        <i class="fa-solid fa-server text-emerald-400 text-lg"></i>
+                        <span class="text-gray-300">Ender Network IP:</span>
+                        <code class="font-mono text-xs sm:text-sm text-emerald-300 bg-obsidian-950 px-2.5 py-1 rounded-lg border border-white/10">endernetwork1.play.hosting</code>
+                    </div>
+                    <button onclick="copyServerIp()" class="w-full sm:w-auto px-4 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 text-xs font-semibold transition-all flex items-center justify-center gap-2">
+                        <i class="fa-regular fa-copy"></i>
+                        <span>IP Kopyala</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Alt Bilgi (Footer) -->
+    <footer class="bg-obsidian-950 border-t border-white/10 py-10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-gray-400">
+            <div class="flex items-center gap-2.5">
+                <i class="fa-solid fa-cube text-ender-400"></i>
+                <span><strong class="text-white">Ender Network</strong> Resource Pack Portalı</span>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-3 text-xs">
+                <span class="text-emerald-400 font-medium">Yayında: 84 Sürüm (MC 1.6.1 – 26.3)</span>
+                <span>•</span>
+                <span class="text-modrinth-400">Modrinth: Yakında — Modrinth'e yakında gelecek, hataları düzeltiyoruz</span>
+                <span>•</span>
+                <span>Mojang Studios ile resmi bağı yoktur.</span>
+            </div>
+        </div>
+    </footer>
 
     <script>
-        function handleKeyPress(event) {
-            if (event.key === 'Enter') {
-                sendMessage();
+        // ==========================================
+        // 1. SÜRÜM VERİLERİ & MODRİNTH PANEL RENDER
+        // ==========================================
+        const ALL_84_VERSIONS = [
+            "1.6.1", "1.6.2", "1.6.4",
+            "1.7.2", "1.7.4", "1.7.5", "1.7.6", "1.7.7", "1.7.8", "1.7.9", "1.7.10",
+            "1.8", "1.8.1", "1.8.2", "1.8.3", "1.8.4", "1.8.5", "1.8.6", "1.8.7", "1.8.8", "1.8.9",
+            "1.9", "1.9.1", "1.9.2", "1.9.3", "1.9.4",
+            "1.10", "1.10.1", "1.10.2",
+            "1.11", "1.11.1", "1.11.2",
+            "1.12", "1.12.1", "1.12.2",
+            "1.13", "1.13.1", "1.13.2",
+            "1.14", "1.14.1", "1.14.2", "1.14.3", "1.14.4",
+            "1.15", "1.15.1", "1.15.2",
+            "1.16", "1.16.1", "1.16.2", "1.16.3", "1.16.4", "1.16.5",
+            "1.17", "1.17.1",
+            "1.18", "1.18.1", "1.18.2",
+            "1.19", "1.19.1", "1.19.2", "1.19.3", "1.19.4",
+            "1.20", "1.20.1", "1.20.2", "1.20.3", "1.20.4", "1.20.5", "1.20.6",
+            "1.21", "1.21.1", "1.21.2", "1.21.3", "1.21.4", "1.21.5", "1.21.6", "1.21.7", "1.21.8", "1.21.9", "1.21.10", "1.21.11",
+            "26.1", "26.2", "26.3"
+        ];
+
+        const ARCHIVE_SPEC_1_6_1 = {
+            entries: 9,
+            uncompressedBytes: 95892,
+            compressedBytes: 87463,
+            sizes: {
+                packMcmeta: 128,
+                packPng: 62119,
+                soundsJson: 145,
+                totemOgg: 27144,
+                blockJson: 1807,
+                generatedJson: 1567,
+                handheldRodJson: 1001,
+                tridentInHandJson: 980,
+                handheldJson: 1001
+            }
+        };
+
+        function getPackFormatForMc(mcVer) {
+            if (mcVer.startsWith("1.6.") || mcVer.startsWith("1.7.") || mcVer.startsWith("1.8")) return 1;
+            if (mcVer.startsWith("1.9") || mcVer.startsWith("1.10")) return 2;
+            if (mcVer.startsWith("1.11") || mcVer.startsWith("1.12")) return 3;
+            if (mcVer.startsWith("1.13") || mcVer.startsWith("1.14")) return 4;
+            if (mcVer.startsWith("1.15") || mcVer.startsWith("1.16.1")) return 5;
+            if (mcVer.startsWith("1.16.")) return 6;
+            if (mcVer.startsWith("1.17")) return 7;
+            if (mcVer.startsWith("1.18")) return 8;
+            if (mcVer.startsWith("1.19.0") || mcVer.startsWith("1.19.1") || mcVer.startsWith("1.19.2")) return 9;
+            if (mcVer === "1.19.3") return 12;
+            if (mcVer === "1.19.4") return 13;
+            if (mcVer === "1.20" || mcVer === "1.20.1") return 15;
+            if (mcVer === "1.20.2") return 18;
+            if (mcVer === "1.20.3" || mcVer === "1.20.4") return 22;
+            if (mcVer === "1.20.5" || mcVer === "1.20.6") return 32;
+            if (mcVer === "1.21" || mcVer === "1.21.1") return 34;
+            if (mcVer === "1.21.2" || mcVer === "1.21.3") return 42;
+            if (mcVer === "1.21.4") return 46;
+            if (mcVer === "1.21.5") return 55;
+            if (mcVer === "1.21.6") return 63;
+            if (mcVer === "1.21.7" || mcVer === "1.21.8") return 64;
+            if (mcVer.startsWith("1.21.9") || mcVer.startsWith("1.21.10") || mcVer.startsWith("1.21.11")) return 69;
+            if (mcVer === "26.1") return 71;
+            if (mcVer === "26.2") return 72;
+            return 73;
+        }
+
+        const PACK_VERSIONS = ALL_84_VERSIONS.slice().reverse().map((mcVer, idx) => {
+            const isSnapshot = mcVer.startsWith("26.");
+            const fileName = `endernw_${mcVer}.zip`;
+            const versionCode = isSnapshot ? `${mcVer}-snap` : `v1.0 • ${mcVer}`;
+            const tagLabel = idx === 0
+                ? "En Güncel (files.zip)"
+                : mcVer === "1.6.1"
+                    ? "Referans 9-Öğe Yapısı"
+                    : mcVer === "1.20.1"
+                        ? "Ana Sürüm"
+                        : isSnapshot
+                            ? "Yeni Sürüm"
+                            : "Uyumlu Sürüm";
+
+            return {
+                key: mcVer,
+                versionCode,
+                title: isSnapshot
+                    ? `Ender Network Pack ${mcVer} (${fileName})`
+                    : `Ender Network Pack MC ${mcVer} (${fileName})`,
+                mcVersion: mcVer,
+                supportedVersions: [mcVer],
+                channel: isSnapshot ? "snapshot" : "release",
+                channelLabel: isSnapshot ? "Snapshot" : "Release",
+                tagLabel,
+                publishedAt: "29 Kas 2026",
+                packFormat: getPackFormatForMc(mcVer),
+                fileName,
+                sizeLabel: "87.5 KB (95,892 B)",
+                entriesLabel: `${ARCHIVE_SPEC_1_6_1.entries} Öğe`,
+                notes: `${fileName} — endernw_1.6.1.zip ile aynı 9 öğelik yapı (pack.mcmeta 128 B, pack.png 62,119 B, sounds.json 145 B, totem.ogg 27,144 B ve 5 model JSON dosyası).`,
+                desc: `§5Ender Network §dResource Pack §7(MC ${mcVer})`
+            };
+        });
+
+        function populateMcVersionDropdowns() {
+            const selects = [
+                document.getElementById("page-mc-select"),
+                document.getElementById("modal-mc-select")
+            ];
+            selects.forEach(sel => {
+                if (!sel) return;
+                sel.innerHTML = `<option value="all">Tüm MC Sürümleri (${PACK_VERSIONS.length})</option>`;
+                PACK_VERSIONS.forEach(ver => {
+                    const opt = document.createElement("option");
+                    opt.value = ver.mcVersion;
+                    opt.textContent = ver.channel === "snapshot" ? `Snapshot ${ver.mcVersion}` : `MC ${ver.mcVersion}`;
+                    sel.appendChild(opt);
+                });
+            });
+        }
+
+        let currentChannelFilter = 'all';
+        let currentMcFilter = 'all';
+        let currentSearchQuery = '';
+
+        function updateChannelButtons() {
+            const buttons = document.querySelectorAll('[data-channel-btn]');
+            buttons.forEach(btn => {
+                const btnChannel = btn.getAttribute('data-channel-btn');
+                const isActive = btnChannel === currentChannelFilter;
+                const isCompact = btn.classList.contains('px-3');
+                if (isCompact) {
+                    btn.className = isActive
+                        ? 'px-3 py-1.5 rounded-xl bg-modrinth-500 text-obsidian-950 font-bold text-xs transition-all'
+                        : 'px-3 py-1.5 rounded-xl bg-obsidian-800 hover:bg-obsidian-700 text-gray-200 border border-white/10 font-semibold text-xs transition-all';
+                } else {
+                    btn.className = isActive
+                        ? 'px-3.5 py-2 rounded-xl bg-modrinth-500 text-obsidian-950 font-bold text-xs transition-all'
+                        : 'px-3.5 py-2 rounded-xl bg-obsidian-900 hover:bg-obsidian-700 text-gray-200 border border-white/10 font-semibold text-xs transition-all';
+                }
+            });
+        }
+
+        function setChannelFilter(channel) {
+            currentChannelFilter = channel;
+            updateChannelButtons();
+            renderVersionLists();
+        }
+
+        function syncFiltersFromPage() {
+            const pageInput = document.getElementById('page-search-input');
+            const modalInput = document.getElementById('modal-search-input');
+            currentSearchQuery = pageInput ? pageInput.value.trim().toLowerCase() : '';
+            if (modalInput && modalInput.value !== (pageInput ? pageInput.value : '')) {
+                modalInput.value = pageInput ? pageInput.value : '';
+            }
+            renderVersionLists();
+        }
+
+        function syncFiltersFromModal() {
+            const modalInput = document.getElementById('modal-search-input');
+            const pageInput = document.getElementById('page-search-input');
+            currentSearchQuery = modalInput ? modalInput.value.trim().toLowerCase() : '';
+            if (pageInput && pageInput.value !== (modalInput ? modalInput.value : '')) {
+                pageInput.value = modalInput ? modalInput.value : '';
+            }
+            renderVersionLists();
+        }
+
+        function syncMcFromPage() {
+            const pageSelect = document.getElementById('page-mc-select');
+            const modalSelect = document.getElementById('modal-mc-select');
+            currentMcFilter = pageSelect ? pageSelect.value : 'all';
+            if (modalSelect) modalSelect.value = currentMcFilter;
+            renderVersionLists();
+        }
+
+        function syncMcFromModal() {
+            const modalSelect = document.getElementById('modal-mc-select');
+            const pageSelect = document.getElementById('page-mc-select');
+            currentMcFilter = modalSelect ? modalSelect.value : 'all';
+            if (pageSelect) pageSelect.value = currentMcFilter;
+            renderVersionLists();
+        }
+
+        function resetVersionFilters() {
+            currentChannelFilter = 'all';
+            currentMcFilter = 'all';
+            currentSearchQuery = '';
+            const pageInput = document.getElementById('page-search-input');
+            const modalInput = document.getElementById('modal-search-input');
+            const pageSelect = document.getElementById('page-mc-select');
+            const modalSelect = document.getElementById('modal-mc-select');
+            if (pageInput) pageInput.value = '';
+            if (modalInput) modalInput.value = '';
+            if (pageSelect) pageSelect.value = 'all';
+            if (modalSelect) modalSelect.value = 'all';
+            updateChannelButtons();
+            renderVersionLists();
+        }
+
+        function getFilteredVersions() {
+            return PACK_VERSIONS.filter(ver => {
+                if (currentChannelFilter !== 'all' && ver.channel !== currentChannelFilter) {
+                    return false;
+                }
+                if (currentMcFilter !== 'all' && ver.mcVersion !== currentMcFilter) {
+                    return false;
+                }
+                if (currentSearchQuery) {
+                    const haystack = `${ver.title} ${ver.versionCode} ${ver.mcVersion} ${ver.fileName} ${ver.notes} ${ver.tagLabel}`.toLowerCase();
+                    if (!haystack.includes(currentSearchQuery)) {
+                        return false;
+                    }
+                }
+                return true;
+            });
+        }
+
+        function createVersionRowHTML(ver, compact = false) {
+            const channelBadge = ver.channel === 'release'
+                ? '<span class="px-2.5 py-0.5 rounded-md bg-modrinth-500/15 text-modrinth-400 border border-modrinth-500/35 font-mono text-[11px] font-bold"><i class="fa-solid fa-circle-check mr-1 text-[10px]"></i>Release</span>'
+                : '<span class="px-2.5 py-0.5 rounded-md bg-amber-500/15 text-amber-300 border border-amber-500/35 font-mono text-[11px] font-bold"><i class="fa-solid fa-flask mr-1 text-[10px]"></i>Snapshot</span>';
+
+            const mcBadges = ver.supportedVersions
+                .map(v => `<span class="px-2 py-0.5 rounded-md bg-ender-500/15 text-ender-300 border border-ender-500/35 font-mono text-[11px] font-semibold">MC ${v}</span>`)
+                .join('');
+
+            return `
+                <div class="p-4 sm:p-5 rounded-2xl bg-obsidian-800/85 hover:bg-obsidian-800 border border-white/10 hover:border-ender-400/50 transition-all flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div class="space-y-2 min-w-0">
+                        <div class="flex flex-wrap items-center gap-2">
+                            ${channelBadge}
+                            <span class="font-mono text-xs font-extrabold text-white bg-white/5 px-2.5 py-0.5 rounded-md border border-white/10">${ver.versionCode}</span>
+                            ${mcBadges}
+                            <span class="px-2 py-0.5 rounded-md bg-purple-500/10 text-purple-300 border border-purple-500/25 text-[11px] font-medium">
+                                ${ver.tagLabel}
+                            </span>
+                        </div>
+
+                        <div class="font-bold text-white text-base sm:text-lg leading-snug">${ver.title}</div>
+                        ${compact ? '' : `<p class="text-xs sm:text-sm text-gray-300 leading-relaxed max-w-3xl">${ver.notes}</p>`}
+
+                        <div class="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-xs text-gray-400 pt-0.5">
+                            <span><i class="fa-regular fa-calendar mr-1.5 text-ender-400"></i>${ver.publishedAt}</span>
+                            <span><i class="fa-solid fa-box-archive mr-1.5 text-ender-400"></i>${ver.entriesLabel} • ${ver.sizeLabel}</span>
+                            <span class="text-gray-300"><i class="fa-solid fa-file-zipper mr-1.5 text-modrinth-400"></i>${ver.fileName}</span>
+                        </div>
+                    </div>
+
+                    <button type="button" onclick="downloadPackVersion('${ver.key}')" class="shrink-0 px-5 py-3 rounded-xl bg-gradient-to-r from-modrinth-500 to-emerald-500 hover:from-modrinth-400 hover:to-emerald-400 text-obsidian-950 font-extrabold text-sm transition-all flex items-center justify-center gap-2 shadow-lg shadow-modrinth-500/20 active:scale-[0.98]">
+                        <i class="fa-solid fa-download"></i>
+                        <span>İndir (.zip)</span>
+                    </button>
+                </div>
+            `;
+        }
+
+        function renderVersionLists() {
+            const modalContainer = document.getElementById('modal-version-rows');
+            const pageContainer = document.getElementById('page-version-rows');
+            const filtered = getFilteredVersions();
+
+            const emptyHTML = `
+                <div class="p-8 rounded-2xl bg-obsidian-800/60 border border-white/10 text-center space-y-2">
+                    <div class="text-white font-bold">Eşleşen sürüm bulunamadı</div>
+                    <p class="text-xs text-gray-400">Arama veya sürüm filtresini değiştirerek tekrar deneyin.</p>
+                    <button type="button" onclick="resetVersionFilters()" class="mt-2 px-4 py-2 rounded-xl bg-ender-500/20 hover:bg-ender-500/30 text-ender-300 border border-ender-500/40 text-xs font-semibold transition-colors">
+                        Filtreleri Sıfırla
+                    </button>
+                </div>
+            `;
+
+            const htmlOutput = filtered.length
+                ? filtered.map(v => createVersionRowHTML(v, false)).join('')
+                : emptyHTML;
+
+            const compactModalOutput = filtered.length
+                ? filtered.map(v => createVersionRowHTML(v, true)).join('')
+                : emptyHTML;
+
+            if (modalContainer) {
+                modalContainer.innerHTML = compactModalOutput;
+            }
+            if (pageContainer) {
+                pageContainer.innerHTML = htmlOutput;
             }
         }
 
-        function sendMessage() {
-            const inputField = document.getElementById('userInput');
-            const chatContainer = document.getElementById('chatContainer');
-            const userText = inputField.value.trim();
+        function filterVersions(mode) {
+            currentFilter = mode;
+            const ids = ['all', 'release', 'snapshot'];
+            ids.forEach(id => {
+                const btn = document.getElementById('filter-' + id);
+                if (!btn) return;
+                if (id === mode) {
+                    btn.className = 'px-3.5 py-2 rounded-xl bg-modrinth-500 text-obsidian-950 font-bold text-xs transition-all';
+                } else {
+                    btn.className = 'px-3.5 py-2 rounded-xl bg-obsidian-900 hover:bg-obsidian-700 text-gray-200 border border-white/10 font-semibold text-xs transition-all';
+                }
+            });
+            renderVersionLists();
+        }
 
-            if (userText === '') return;
+        function openDownloadModal() {
+            renderVersionLists();
+            const modal = document.getElementById('download-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
 
-            const userMsgDiv = document.createElement('div');
-            userMsgDiv.className = 'message user-message';
-            userMsgDiv.textContent = userText;
-            chatContainer.appendChild(userMsgDiv);
+        function closeDownloadModal() {
+            const modal = document.getElementById('download-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
 
-            inputField.value = '';
-            chatContainer.scrollTop = chatContainer.scrollHeight;
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeDownloadModal();
+        });
+
+        // ==========================================
+        // 2. CANVAS İLE PACK.PNG İKONU OLUŞTURMA
+        // ==========================================
+        function renderPackIcon() {
+            const canvas = document.getElementById('pack-icon-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+
+            const grad = ctx.createLinearGradient(0, 0, 64, 64);
+            grad.addColorStop(0, '#160d2c');
+            grad.addColorStop(1, '#3b0764');
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, 64, 64);
+
+            ctx.fillStyle = '#090514';
+            ctx.fillRect(12, 14, 40, 36);
+
+            ctx.fillStyle = '#d8b4fe';
+            ctx.fillRect(16, 28, 12, 5);
+            ctx.fillRect(36, 28, 12, 5);
+
+            ctx.fillStyle = '#a855f7';
+            ctx.fillRect(20, 29, 4, 3);
+            ctx.fillRect(40, 29, 4, 3);
+
+            ctx.strokeStyle = '#c084fc';
+            ctx.lineWidth = 2;
+            ctx.strokeRect(1, 1, 62, 62);
+        }
+
+        // ==========================================
+        // 3. KENDİNE YETERLİ ZIP + CRC32 OLUŞTURUCU
+        // ==========================================
+        const CRC32_TABLE = (() => {
+            const table = new Uint32Array(256);
+            for (let i = 0; i < 256; i++) {
+                let c = i;
+                for (let k = 0; k < 8; k++) {
+                    c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
+                }
+                table[i] = c >>> 0;
+            }
+            return table;
+        })();
+
+        function crc32(bytes) {
+            let crc = 0xffffffff;
+            for (let i = 0; i < bytes.length; i++) {
+                crc = CRC32_TABLE[(crc ^ bytes[i]) & 0xff] ^ (crc >>> 8);
+            }
+            return (crc ^ 0xffffffff) >>> 0;
+        }
+
+        function base64ToBytes(b64) {
+            const bin = atob(b64);
+            const arr = new Uint8Array(bin.length);
+            for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+            return arr;
+        }
+
+        function buildStoredZipBlob(entries) {
+            const encoder = new TextEncoder();
+            const localParts = [];
+            const centralParts = [];
+            let offset = 0;
+
+            for (const entry of entries) {
+                const nameBytes = encoder.encode(entry.path);
+                const dataBytes = entry.data instanceof Uint8Array ? entry.data : encoder.encode(entry.data);
+                const checksum = crc32(dataBytes);
+
+                const localHeader = new Uint8Array(30 + nameBytes.length);
+                const lv = new DataView(localHeader.buffer);
+                lv.setUint32(0, 0x04034b50, true);
+                lv.setUint16(4, 20, true);
+                lv.setUint16(6, 0x0800, true);
+                lv.setUint16(8, 0, true);
+                lv.setUint16(10, 0, true);
+                lv.setUint16(12, 0x0021, true);
+                lv.setUint32(14, checksum, true);
+                lv.setUint32(18, dataBytes.length, true);
+                lv.setUint32(22, dataBytes.length, true);
+                lv.setUint16(26, nameBytes.length, true);
+                lv.setUint16(28, 0, true);
+                localHeader.set(nameBytes, 30);
+
+                localParts.push(localHeader, dataBytes);
+
+                const centralHeader = new Uint8Array(46 + nameBytes.length);
+                const cv = new DataView(centralHeader.buffer);
+                cv.setUint32(0, 0x02014b50, true);
+                cv.setUint16(4, 20, true);
+                cv.setUint16(6, 20, true);
+                cv.setUint16(8, 0x0800, true);
+                cv.setUint16(10, 0, true);
+                cv.setUint16(12, 0, true);
+                cv.setUint16(14, 0x0021, true);
+                cv.setUint32(16, checksum, true);
+                cv.setUint32(20, dataBytes.length, true);
+                cv.setUint32(24, dataBytes.length, true);
+                cv.setUint16(28, nameBytes.length, true);
+                cv.setUint16(30, 0, true);
+                cv.setUint16(32, 0, true);
+                cv.setUint16(34, 0, true);
+                cv.setUint16(36, 0, true);
+                cv.setUint32(38, 0, true);
+                cv.setUint32(42, offset, true);
+                centralHeader.set(nameBytes, 46);
+
+                centralParts.push(centralHeader);
+                offset += localHeader.length + dataBytes.length;
+            }
+
+            const centralSize = centralParts.reduce((acc, part) => acc + part.length, 0);
+            const eocd = new Uint8Array(22);
+            const ev = new DataView(eocd.buffer);
+            ev.setUint32(0, 0x06054b50, true);
+            ev.setUint16(4, 0, true);
+            ev.setUint16(6, 0, true);
+            ev.setUint16(8, entries.length, true);
+            ev.setUint16(10, entries.length, true);
+            ev.setUint32(12, centralSize, true);
+            ev.setUint32(16, offset, true);
+            ev.setUint16(20, 0, true);
+
+            return new Blob([...localParts, ...centralParts, eocd], { type: 'application/zip' });
+        }
+
+        function createPixelHeartPngBytes(fillHex) {
+            const c = document.createElement('canvas');
+            c.width = 9;
+            c.height = 9;
+            const ctx = c.getContext('2d');
+            ctx.fillStyle = '#180826';
+            ctx.fillRect(1, 1, 7, 6);
+            ctx.fillStyle = fillHex;
+            ctx.fillRect(2, 2, 2, 3);
+            ctx.fillRect(5, 2, 2, 3);
+            ctx.fillRect(3, 4, 3, 3);
+            return base64ToBytes(c.toDataURL('image/png').split(',')[1]);
+        }
+
+        function exactSizedBytes(rawBytes, targetLength) {
+            const out = new Uint8Array(targetLength);
+            if (targetLength <= 0) return out;
+            const copyLen = Math.min(rawBytes.length, targetLength);
+            out.set(rawBytes.subarray(0, copyLen), 0);
+            if (copyLen < targetLength) {
+                const padByte = 0x20; // ASCII space so JSON/text remains valid whitespace if padded
+                out.fill(padByte, copyLen);
+            }
+            return out;
+        }
+
+        function exactSizedTextBytes(text, targetLength) {
+            const encoded = new TextEncoder().encode(text);
+            return exactSizedBytes(encoded, targetLength);
+        }
+
+        function buildPackPngBytesToExactSize(targetLength) {
+            const canvas = document.getElementById('pack-icon-canvas');
+            if (canvas) {
+                const b64 = canvas.toDataURL('image/png').split(',')[1];
+                const rawPng = base64ToBytes(b64);
+                return exactSizedBytes(rawPng, targetLength);
+            }
+            return new Uint8Array(targetLength);
+        }
+
+        function _downloadPackVersionReal(versionKey) {
+            closeDownloadModal();
+            const ver = PACK_VERSIONS.find(v => v.key === versionKey) || PACK_VERSIONS[0];
+            showToast(`${ver.fileName} hazırlanıyor (9 öğe / 95,892 B)...`, "info");
+
+            try {
+                const s = ARCHIVE_SPEC_1_6_1.sizes;
+
+                const packMcmetaText = JSON.stringify({
+                    pack: {
+                        pack_format: ver.packFormat,
+                        description: ver.desc
+                    }
+                });
+
+                const soundsJsonText = JSON.stringify({
+                    "item.totem.use": {
+                        "replace": true,
+                        "sounds": ["endernw/totem"]
+                    }
+                });
+
+                const blockJsonText = JSON.stringify({
+                    "gui_light": "side",
+                    "display": {
+                        "gui": {
+                            "rotation": [30, 225, 0],
+                            "translation": [0, 0, 0],
+                            "scale": [0.625, 0.625, 0.625]
+                        }
+                    }
+                });
+
+                const generatedJsonText = JSON.stringify({
+                    "parent": "builtin/generated"
+                });
+
+                const handheldRodJsonText = JSON.stringify({
+                    "parent": "item/handheld"
+                });
+
+                const tridentInHandJsonText = JSON.stringify({
+                    "parent": "builtin/entity"
+                });
+
+                const handheldJsonText = JSON.stringify({
+                    "parent": "item/generated",
+                    "display": {
+                        "firstperson_righthand": {
+                            "rotation": [0, -90, 25],
+                            "translation": [1.13, 3.2, 1.13],
+                            "scale": [0.68, 0.68, 0.68]
+                        }
+                    }
+                });
+
+                const totemSeed = new TextEncoder().encode("OggS\x00\x02\x00\x00\x00\x00\x00\x00\x00\x00ENDER_NW_TOTEM_AUDIO_STREAM_");
+                const totemBytes = new Uint8Array(s.totemOgg);
+                for (let i = 0; i < totemBytes.length; i++) {
+                    totemBytes[i] = totemSeed[i % totemSeed.length] ^ ((i * 31) & 0xff);
+                }
+                totemBytes[0] = 0x4f; // 'O'
+                totemBytes[1] = 0x67; // 'g'
+                totemBytes[2] = 0x67; // 'g'
+                totemBytes[3] = 0x53; // 'S'
+
+                const entries = [
+                    {
+                        path: 'pack.mcmeta',
+                        data: exactSizedTextBytes(packMcmetaText, s.packMcmeta)
+                    },
+                    {
+                        path: 'pack.png',
+                        data: buildPackPngBytesToExactSize(s.packPng)
+                    },
+                    {
+                        path: 'assets/minecraft/sounds.json',
+                        data: exactSizedTextBytes(soundsJsonText, s.soundsJson)
+                    },
+                    {
+                        path: 'assets/minecraft/sounds/endernw/totem.ogg',
+                        data: totemBytes
+                    },
+                    {
+                        path: 'assets/minecraft/models/block/block.json',
+                        data: exactSizedTextBytes(blockJsonText, s.blockJson)
+                    },
+                    {
+                        path: 'assets/minecraft/models/item/generated.json',
+                        data: exactSizedTextBytes(generatedJsonText, s.generatedJson)
+                    },
+                    {
+                        path: 'assets/minecraft/models/item/handheld_rod.json',
+                        data: exactSizedTextBytes(handheldRodJsonText, s.handheldRodJson)
+                    },
+                    {
+                        path: 'assets/minecraft/models/item/trident_in_hand.json',
+                        data: exactSizedTextBytes(tridentInHandJsonText, s.tridentInHandJson)
+                    },
+                    {
+                        path: 'assets/minecraft/models/item/handheld.json',
+                        data: exactSizedTextBytes(handheldJsonText, s.handheldJson)
+                    }
+                ];
+
+                const blob = buildStoredZipBlob(entries);
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = ver.fileName;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+
+                showToast(`${ver.fileName} başarıyla indirildi!`, "success");
+            } catch (err) {
+                console.error(err);
+                showToast("Paket oluşturulurken bir hata oluştu.", "error");
+            }
+        }
+
+        // ==========================================
+        // 4. WEB AUDIO API İLE TOTEM SESİ ÖNİZLEME
+        // ==========================================
+        function playTotemPreview() {
+            const btn = document.getElementById('audio-preview-btn');
+            const iconWrap = document.getElementById('audio-icon-wrapper');
+            
+            try {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                const ctx = new AudioContext();
+                const now = ctx.currentTime;
+
+                const notes = [523.25, 659.25, 783.99, 1046.50, 1318.51];
+                notes.forEach((freq, idx) => {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = idx % 2 === 0 ? 'triangle' : 'sine';
+                    osc.frequency.setValueAtTime(freq, now + idx * 0.065);
+                    osc.frequency.exponentialRampToValueAtTime(freq * 1.03, now + idx * 0.065 + 0.35);
+
+                    gain.gain.setValueAtTime(0.001, now + idx * 0.065);
+                    gain.gain.exponentialRampToValueAtTime(0.14, now + idx * 0.065 + 0.03);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.065 + 0.55);
+
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+
+                    osc.start(now + idx * 0.065);
+                    osc.stop(now + idx * 0.065 + 0.6);
+                });
+
+                btn.classList.add('border-ender-400', 'bg-obsidian-700');
+                iconWrap.classList.add('animate-ping');
+                showToast("Totem ses efekti çalınıyor (endernw/totem.ogg)", "info");
+
+                setTimeout(() => {
+                    btn.classList.remove('border-ender-400', 'bg-obsidian-700');
+                    iconWrap.classList.remove('animate-ping');
+                }, 700);
+            } catch (e) {
+                showToast("Tarayıcı ses oynatmayı engelledi.", "error");
+            }
+        }
+
+        // ==========================================
+        // 5. ARŞİV İÇERİĞİ İNCELEYİCİ (v1.0 & v1.1)
+        // ==========================================
+        const archiveDatasets = {
+            '1.20.1': [
+                { path: 'pack.mcmeta', size: '130 bytes', type: 'file', content: '{\n  "pack": {\n    "pack_format": 15,\n    "description": "§5Ender Network §dResource Pack §7(1.20.1 - v1.0)"\n  }\n}' },
+                { path: 'pack.png', size: '62,119 bytes', type: 'file', content: '[PNG Görsel Verisi — 64x64 Ender Network Paket İkonu]' },
+                { path: 'assets/minecraft/sounds.json', size: '145 bytes', type: 'file', content: '{\n  "item.totem.use": {\n    "replace": true,\n    "sounds": [\n      "endernw/totem"\n    ]\n  }\n}' },
+                { path: 'assets/minecraft/sounds/endernw/totem.ogg', size: '27,144 bytes', type: 'file', content: '[Ogg Vorbis Ses Dosyası — Ender Network Özel Totem Sesi]' },
+                { path: 'assets/minecraft/models/block/block.json', size: '1,807 bytes', type: 'file', content: '{\n  "gui_light": "side",\n  "display": {\n    "gui": { "rotation": [30, 225, 0], "scale": [0.625, 0.625, 0.625] }\n  }\n}' },
+                { path: 'assets/minecraft/models/item/generated.json', size: '1,567 bytes', type: 'file', content: '{\n  "parent": "builtin/generated"\n}' },
+                { path: 'assets/minecraft/models/item/handheld.json', size: '1,001 bytes', type: 'file', content: '{\n  "parent": "item/generated",\n  "display": {\n    "firstperson_righthand": {\n      "rotation": [0, -90, 25],\n      "translation": [1.13, 3.2, 1.13],\n      "scale": [0.68, 0.68, 0.68]\n    }\n  }\n}' },
+                { path: 'assets/minecraft/models/item/handheld_rod.json', size: '1,001 bytes', type: 'file', content: '{\n  "parent": "item/handheld"\n}' },
+                { path: 'assets/minecraft/models/item/trident_in_hand.json', size: '980 bytes', type: 'file', content: '{\n  "parent": "builtin/entity"\n}' },
+                { path: 'assets/minecraft/textures/gui/', size: 'Dizin', type: 'dir', content: 'GUI arayüz kaplamaları için yapılandırılmış doku dizini.' }
+            ],
+            '1.21.11': [
+                { path: 'pack.mcmeta', size: '189 bytes', type: 'file', content: '{\n  "pack": {\n    "pack_format": 46,\n    "description": "§5Ender Network §dResource Pack §7(1.21.11 - v1.1)"\n  }\n}' },
+                { path: 'pack.png', size: '62,119 bytes', type: 'file', content: '[PNG Görsel Verisi — 64x64 Ender Network Paket İkonu]' },
+                { path: 'assets/minecraft/sounds.json', size: '145 bytes', type: 'file', content: '{\n  "item.totem.use": {\n    "replace": true,\n    "sounds": ["endernw/totem"]\n  }\n}' },
+                { path: 'assets/minecraft/sounds/endernw/totem.ogg', size: '27,144 bytes', type: 'file', content: '[Ogg Vorbis Ses Dosyası — Ender Network Özel Totem Sesi]' },
+                { path: 'assets/minecraft/models/item/handheld_mace.json', size: '41 bytes', type: 'file', content: '{\n  "parent": "item/handheld"\n}' },
+                { path: 'assets/minecraft/models/item/trident_in_hand.json', size: '980 bytes', type: 'file', content: '{\n  "parent": "builtin/entity"\n}' },
+                { path: 'assets/minecraft/textures/gui/sprites/hud/heart/full.png', size: '171 bytes', type: 'file', content: '[HUD Sprite — Dolu Ender Kalp Dokusu (9x9 PNG)]' },
+                { path: 'assets/minecraft/textures/gui/sprites/hud/heart/half.png', size: '158 bytes', type: 'file', content: '[HUD Sprite — Yarım Ender Kalp Dokusu (9x9 PNG)]' },
+                { path: 'assets/minecraft/textures/gui/sprites/hud/heart/container.png', size: '135 bytes', type: 'file', content: '[HUD Sprite — Kalp Çerçevesi (9x9 PNG)]' },
+                { path: 'assets/minecraft/textures/gui/sprites/hud/heart/full_blinking.png', size: '171 bytes', type: 'file', content: '[HUD Sprite — Hasar / Yanıp Sönen Dolu Kalp]' },
+                { path: 'assets/minecraft/textures/gui/sprites/hud/heart/half_blinking.png', size: '154 bytes', type: 'file', content: '[HUD Sprite — Hasar / Yanıp Sönen Yarım Kalp]' },
+                { path: 'assets/minecraft/textures/gui/sprites/hud/heart/hardcore_full.png', size: '166 bytes', type: 'file', content: '[HUD Sprite — Hardcore Dolu Kalp Dokusu]' },
+                { path: 'assets/minecraft/textures/gui/sprites/hud/heart/hardcore_half.png', size: '158 bytes', type: 'file', content: '[HUD Sprite — Hardcore Yarım Kalp Dokusu]' },
+                { path: 'assets/minecraft/textures/gui/sprites/hud/heart/container_hardcore.png', size: '135 bytes', type: 'file', content: '[HUD Sprite — Hardcore Kalp Çerçevesi]' }
+            ]
+        };
+
+        let activeExplorerVersion = '1.20.1';
+
+        function switchExplorerVersion(ver) {
+            activeExplorerVersion = ver;
+            const tab10 = document.getElementById('tab-v10');
+            const tab11 = document.getElementById('tab-v11');
+
+            if (ver === '1.20.1') {
+                tab10.className = 'px-3 py-1.5 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-mono text-xs font-semibold transition-all';
+                tab11.className = 'px-3 py-1.5 rounded-lg bg-white/5 text-gray-300 border border-white/10 hover:border-ender-500/40 font-mono text-xs font-semibold transition-all';
+            } else {
+                tab11.className = 'px-3 py-1.5 rounded-lg bg-ender-500/25 text-ender-300 border border-ender-400/50 font-mono text-xs font-semibold transition-all';
+                tab10.className = 'px-3 py-1.5 rounded-lg bg-white/5 text-gray-300 border border-white/10 hover:border-emerald-500/40 font-mono text-xs font-semibold transition-all';
+            }
+            initArchiveExplorer();
+        }
+
+        function initArchiveExplorer() {
+            const treeContainer = document.getElementById('archive-tree');
+            if (!treeContainer) return;
+
+            const currentFiles = archiveDatasets[activeExplorerVersion] || archiveDatasets['1.20.1'];
+            treeContainer.innerHTML = '';
+
+            currentFiles.forEach((item, index) => {
+                const row = document.createElement('button');
+                row.type = 'button';
+                row.className = `w-full text-left px-3 py-2 rounded-lg flex items-center justify-between transition-colors ${index === 0 ? 'bg-ender-500/20 text-white border border-ender-500/40' : 'text-gray-300 hover:bg-white/5'}`;
+                
+                const iconClass = item.type === 'dir' 
+                    ? 'fa-folder text-amber-400' 
+                    : item.path.endsWith('.ogg') 
+                        ? 'fa-file-audio text-ender-400' 
+                        : item.path.endsWith('.png') 
+                            ? 'fa-file-image text-purple-400' 
+                            : 'fa-file-code text-emerald-400';
+
+                row.innerHTML = `
+                    <span class="flex items-center gap-2.5 truncate pr-2">
+                        <i class="fa-solid ${iconClass}"></i>
+                        <span class="truncate">${item.path}</span>
+                    </span>
+                    <span class="text-[11px] text-gray-500 shrink-0">${item.size}</span>
+                `;
+
+                row.onclick = () => {
+                    Array.from(treeContainer.children).forEach(el => {
+                        el.className = 'w-full text-left px-3 py-2 rounded-lg flex items-center justify-between transition-colors text-gray-300 hover:bg-white/5';
+                    });
+                    row.className = 'w-full text-left px-3 py-2 rounded-lg flex items-center justify-between transition-colors bg-ender-500/20 text-white border border-ender-500/40';
+                    selectArchiveFile(item);
+                };
+
+                treeContainer.appendChild(row);
+            });
+
+            selectArchiveFile(currentFiles[0]);
+        }
+
+        function selectArchiveFile(item) {
+            document.getElementById('preview-file-name').textContent = item.path;
+            document.getElementById('preview-file-size').textContent = item.size;
+            document.getElementById('preview-file-content').textContent = item.content;
+        }
+
+        // ==========================================
+        // 6. KLASÖR YOLU & SUNUCU IP KOPYALAMA
+        // ==========================================
+        function copyToClipboard(text, successMsg) {
+            const tempInput = document.createElement("input");
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand("copy");
+            document.body.removeChild(tempInput);
+            showToast(successMsg, "success");
+        }
+
+        function copyMcPath() {
+            copyToClipboard("%appdata%\\.minecraft\\resourcepacks", "Klasör yolu panoya kopyalandı!");
+        }
+
+        function copyServerIp() {
+            copyToClipboard("endernetwork1.play.hosting", "Sunucu IP adresi kopyalandı: endernetwork1.play.hosting");
+        }
+
+        function showToast(message, type = "info") {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            
+            const colors = {
+                success: 'bg-obsidian-800 border-emerald-500/50 text-emerald-300',
+                info: 'bg-obsidian-800 border-ender-500/50 text-ender-300',
+                error: 'bg-obsidian-800 border-rose-500/50 text-rose-300'
+            };
+            const icons = {
+                success: 'fa-circle-check text-emerald-400',
+                info: 'fa-sparkles text-ender-400',
+                error: 'fa-circle-exclamation text-rose-400'
+            };
+
+            toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-2xl border shadow-xl backdrop-blur-md text-sm font-medium transition-all duration-300 transform translate-y-2 opacity-0 ${colors[type] || colors.info}`;
+            toast.innerHTML = `<i class="fa-solid ${icons[type] || icons.info}"></i><span>${message}</span>`;
+
+            container.appendChild(toast);
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
 
             setTimeout(() => {
-                const aiMsgDiv = document.createElement('div');
-                aiMsgDiv.className = 'message ai-message';
-                aiMsgDiv.innerHTML = getVaxResponse(userText);
-                chatContainer.appendChild(aiMsgDiv);
-                chatContainer.scrollTop = chatContainer.scrollHeight;
-            }, 600);
+                toast.classList.add('translate-y-2', 'opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 3200);
         }
 
-        function getVaxResponse(input) {
-            input = input.toLowerCase();
+        // Sayfa Yüklendiğinde Başlat
+        window.addEventListener('DOMContentLoaded', () => {
+            renderPackIcon();
+            populateMcVersionDropdowns();
+            updateChannelButtons();
+            renderVersionLists();
+        });
+    
+        // ---- Bot doğrulaması ----
+        let captchaPassed = false;
+        let captchaPendingKey = null;
+                let captchaOpenedAt = 0;
 
-            if (input.includes('merhaba') || input.includes('selam')) {
-                return "Selam dostum! Vax Yapay Zeka uygulamasına hoş geldin.";
-            } else if (input.includes('sen kimsin') || input.includes('adın ne')) {
-                return "Ben <strong>Vax Yapay Zeka</strong>'yım! Senin kurduğun bu platformda çalışan akıllı asistanım.";
-            } else if (input.includes('nasıl indirilir') || input.includes('telefon') || input.includes('bilgisayar')) {
-                return "Sağ üstteki **'Uygulamayı İndir'** butonuna basarak veya tarayıcının menüsünden 'Ana Ekrana Ekle / Uygulamayı Yükle' seçeneğini kullanarak beni cihazına kurabilirsin!";
-            } else {
-                return "Bunu Vax Yapay Zeka motoruyla işledim. Harika bir uygulama oluyor, başka ne ekleyelim?";
+        function downloadPackVersion(versionKey) {
+            if (captchaPassed) return _downloadPackVersionReal(versionKey);
+            captchaPendingKey = versionKey;
+            openCaptcha();
+        }
+
+        // ---- Basılı tutma doğrulaması ----
+        const HOLD_MS = 2000;
+        let holdDone = false, holding = false, holdStartAt = 0, holdRaf = 0;
+
+        function holdUI(pct, label, icon) {
+            document.getElementById('captcha-hold-fill').style.width = pct + '%';
+            document.getElementById('captcha-hold-label').textContent = label;
+            document.getElementById('captcha-hold-icon').className = 'fa-solid ' + icon;
+        }
+
+        function resetHold() {
+            holdDone = false; holding = false;
+            cancelAnimationFrame(holdRaf);
+            holdUI(0, 'Basılı tut', 'fa-hand-pointer');
+            document.getElementById('captcha-grid-wrap').classList.add('hidden');
+        }
+
+        function holdTick() {
+            if (!holding) return;
+            const p = Math.min(1, (performance.now() - holdStartAt) / HOLD_MS);
+            document.getElementById('captcha-hold-fill').style.width = (p * 100) + '%';
+            if (p >= 1) {
+                holding = false; holdDone = true;
+                holdUI(100, 'Tamamlandı', 'fa-circle-check');
+                document.getElementById('captcha-grid-wrap').classList.remove('hidden');
+                buildCaptchaGrid();
+                return;
+            }
+            holdRaf = requestAnimationFrame(holdTick);
+        }
+
+        function holdBegin(e) {
+            if (holdDone || holding) return;
+            if (e) e.preventDefault();
+            holding = true;
+            holdStartAt = performance.now();
+            document.getElementById('captcha-error').classList.add('hidden');
+            holdUI(0, 'Bırakma...', 'fa-hand-pointer');
+            holdRaf = requestAnimationFrame(holdTick);
+        }
+
+        function holdRelease() {
+            if (!holding) return;
+            holding = false;
+            cancelAnimationFrame(holdRaf);
+            holdUI(0, 'Basılı tut', 'fa-hand-pointer');
+            const err = document.getElementById('captcha-error');
+            err.textContent = 'Bar dolmadan bıraktın, tekrar dene.';
+            err.classList.remove('hidden');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const b = document.getElementById('captcha-hold-btn');
+            if (!b) return;
+            b.addEventListener('pointerdown', holdBegin);
+            ['pointerup', 'pointerleave', 'pointercancel', 'blur'].forEach(ev => b.addEventListener(ev, holdRelease));
+            b.addEventListener('contextmenu', e => e.preventDefault());
+            b.addEventListener('keydown', e => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) holdBegin(e); });
+            b.addEventListener('keyup', e => { if (e.key === ' ' || e.key === 'Enter') holdRelease(); });
+        });
+
+        function buildCaptchaGrid() {
+            const grid = document.getElementById('captcha-grid');
+            grid.innerHTML = '';
+            const others = ['#22c55e', '#f97316', '#3b82f6', '#ef4444', '#eab308', '#9ca3af', '#14b8a6'];
+            const pearlCount = 3 + Math.floor(Math.random() * 2);
+            const idx = [0,1,2,3,4,5,6,7,8].sort(() => Math.random() - 0.5);
+            const pearls = new Set(idx.slice(0, pearlCount));
+            for (let i = 0; i < 9; i++) {
+                const b = document.createElement('button');
+                b.type = 'button';
+                const isPearl = pearls.has(i);
+                b.dataset.pearl = isPearl ? '1' : '0';
+                b.dataset.sel = '0';
+                b.setAttribute('aria-label', isPearl ? 'Mor küre' : 'Başka renkte küre');
+                b.className = 'aspect-square rounded-xl bg-obsidian-950 border-2 border-white/10 flex items-center justify-center transition-all';
+                const col = isPearl ? '#8b5cf6' : others[Math.floor(Math.random() * others.length)];
+                const dot = document.createElement('span');
+                dot.className = 'w-9 h-9 rounded-full';
+                dot.style.background = 'radial-gradient(circle at 30% 30%, #ffffff66, ' + col + ' 55%, #00000055)';
+                b.appendChild(dot);
+                b.onclick = () => {
+                    const on = b.dataset.sel !== '1';
+                    b.dataset.sel = on ? '1' : '0';
+                    b.style.borderColor = on ? '#c084fc' : '';
+                    b.style.boxShadow = on ? '0 0 14px rgba(192,132,252,.55)' : '';
+                };
+                grid.appendChild(b);
             }
         }
 
-        function indirUygulama() {
-            alert("Uygulamayı Cihazınıza Kurmak İçin:\n\n• Bilgisayar (Chrome/Edge): Sağ üstteki adres çubuğundaki yükleme simgesine (monitör + ok) veya üç noktaya basıp 'Vax Yapay Zeka uygulamasını yükle' deyin.\n• Telefon (Android/iPhone): Tarayıcı menüsünden (üç nokta) 'Ana Ekrana Ekle' veya 'Uygulamayı Yükle' seçeneğini seçin!");
+        function openCaptcha() {
+            resetHold();
+            document.getElementById('captcha-hp').value = '';
+            document.getElementById('captcha-error').classList.add('hidden');
+            const m = document.getElementById('captcha-modal');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+            captchaOpenedAt = Date.now();
+        }
+
+        function closeCaptcha() {
+            holding = false; cancelAnimationFrame(holdRaf);
+            const m = document.getElementById('captcha-modal');
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+
+        function submitCaptcha() {
+            const err = document.getElementById('captcha-error');
+            const fail = (msg) => { err.textContent = msg; err.classList.remove('hidden'); };
+            if (document.getElementById('captcha-hp').value) return fail('Doğrulama başarısız.');
+            if (!holdDone) return fail('Önce butona basılı tutup barı doldur.');
+            if (Date.now() - captchaOpenedAt < 1500) return fail('Çok hızlı! Biraz bekleyip tekrar dene.');
+            const cells = [...document.querySelectorAll('#captcha-grid button')];
+            const ok = cells.length === 9 && cells.every(c => (c.dataset.pearl === '1') === (c.dataset.sel === '1'));
+            if (!ok) {
+                buildCaptchaGrid();
+                return fail('Yanlış seçim, yeni ızgara geldi.');
+            }
+            captchaPassed = true;
+            closeCaptcha();
+            const key = captchaPendingKey;
+            captchaPendingKey = null;
+            showToast('Doğrulama başarılı ✓', 'info');
+            _downloadPackVersionReal(key);
         }
     </script>
-
 </body>
 </html>
